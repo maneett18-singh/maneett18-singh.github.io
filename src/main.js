@@ -21,9 +21,12 @@ $$('main section[id]').forEach((s) => spy.observe(s));
 for (const b of $$('.video')) {
   const id = b.dataset.video, img = new Image();
   img.loading = 'lazy'; img.alt = ''; img.referrerPolicy = 'no-referrer';
-  img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-  img.onload = () => { if (img.naturalWidth < 200) img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
-  img.onerror = () => { img.onerror = null; img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
+  if (b.dataset.thumb) img.src = b.dataset.thumb; // own image instead of the YouTube still
+  else {
+    img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+    img.onload = () => { if (img.naturalWidth < 200) img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
+    img.onerror = () => { img.onerror = null; img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
+  }
   b.append(img);
   b.addEventListener('click', () => {
     const box = document.createElement('div'); box.className = 'video playing';
