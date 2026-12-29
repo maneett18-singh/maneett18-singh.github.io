@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maneet Singh, robot learning engineer</title>
+  <meta name="description" content="Maneet Singh works on robot learning for humanoids: vision-language-action policies, bimanual manipulation and sim-to-real transfer on the AgiBot G2.">
+  <meta name="theme-color" content="#0c0e10">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#thesis">Skip to content</a>
+
+  <header class="bar">
+    <a class="bar-name" href="#top">Maneet Singh</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#thesis">Thesis</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="bar-cv" href="./Maneet_Singh_CV.pdf" download><span class="long">Download&nbsp;</span>CV</a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Introduction">
+      <canvas id="stage" role="img" aria-label="3D animation of an AgiBot G2 humanoid gripping bins with both hands and stacking three of them on a table"></canvas>
+
+      <div class="intro">
+        <img class="portrait" src="/maneet-singh.webp" width="640" height="640" alt="Portrait of Maneet Singh" fetchpriority="high">
+        <h1>Maneet<br>Singh</h1>
+        <p class="lead">I teach humanoid robots to handle industrial bins with both hands, in simulation first and then on the real machine.</p>
+        <p class="sub">Robot learning, vision-language-action policies and sim-to-real transfer. Master’s thesis at PIA Automation in Amberg, Germany.</p>
+        <div class="actions">
+          <a class="btn primary" href="#thesis">See it on the real robot</a>
+          <a class="btn" href="https://github.com/maneett18-singh" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/maneett/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="feeds" aria-hidden="true">
+        <figure><div class="feed"></div><figcaption>Head camera</figcaption></figure>
+        <figure><div class="feed"></div><figcaption>Left wrist</figcaption></figure>
+        <figure><div class="feed"></div><figcaption>Right wrist</figcaption></figure>
+      </div>
+
+      <div class="telemetry">
+        <button id="toggle" type="button" disabled>Loading</button>
+        <dl>
+          <div><dt>Episode</dt><dd id="t-episode">1</dd></div>
+          <div class="wide"><dt>Phase</dt><dd id="t-phase">Approach</dd></div>
+          <div><dt>Stacked</dt><dd id="t-stacked">0 / 3</dd></div>
+        </dl>
+        <div class="joints" aria-hidden="true">
+          <div><span>Left arm</span><div class="bars" id="bars-l"></div></div>
+          <div><span>Right arm</span><div class="bars" id="bars-r"></div></div>
+        </div>
+        <p class="note">Scripted task. Joint angles are solved live from the G2’s published robot description, and bins, table and lighting change every episode.</p>
+      </div>
+    </section>
+
+    <section id="thesis" class="block">
+      <div class="head">
+        <h2>Trained in simulation, running on the real G2</h2>
+        <p>My thesis teaches the AgiBot G2 to grasp and lift industrial bins with both hands. I fine-tuned π0.5 on demonstrations generated in Isaac Sim and transferred it to the physical robot, with no real-world demonstrations in this experiment.</p>
+      </div>
+      <div class="thesis">
+        <div class="thesis-media">
+          <button class="video" data-video="Q4Gk5E1mO2U" type="button" aria-label="Play video: fine-tuned π0.5 on the real AgiBot G2"></button>
+          <p>Simulation rollout and real rollout of the same fine-tuned π0.5 policy.</p>
+          <p class="links"><a href="https://github.com/maneett18-singh/Sim-to-real-humanoid-agibotg2" target="_blank" rel="noopener">Code on GitHub</a><a href="https://www.youtube.com/watch?v=Q4Gk5E1mO2U" target="_blank" rel="noopener">Open on YouTube</a></p>
+        </div>
+        <ol class="steps">
+          <li><h3>Match the workspace</h3><p>Rebuilt the real workspace in <b>NVIDIA Isaac Sim</b>, calibrating physical measurements, camera focal lengths and frame rates against the real G2 setup.</p></li>
+          <li><h3>Generate demonstrations</h3><p>Wrote a master Python script that produces demonstrations automatically, using <b>cuMotion</b> to plan the two-arm approach, grasp and lift.</p></li>
+          <li><h3>Randomize the scene</h3><p>Varied bins, table textures, table size, lighting and robot pose, so policies learn the task instead of one fixed scene.</p></li>
+          <li><h3>Record and convert</h3><p>Synchronized head and wrist RGB streams with joint and gripper states, actions and language instructions, then converted them to the <b>LeRobot</b> format.</p></li>
+          <li><h3>Train policies</h3><p>Fine-tuned the vision-language-action models <b>π0.5</b> and <b>NVIDIA GR00T</b>, and trained diffusion-based policies for comparison.</p></li>
+          <li><h3>Test in closed loop</h3><p>Evaluated in simulation, first on new scenes similar to the training data, then with changed lighting, surfaces and object placement.</p></li>
+          <li><h3>Transfer to the robot</h3><p>Integrated the grippers, calibrated the real cameras and ran the fine-tuned π0.5 policy on the physical AgiBot G2.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="experience" class="block">
+      <div class="head"><h2>Experience</h2></div>
+      <div class="jobs">
+        <article class="job">
+          <div class="when"><time>Nov 2026</time> to present</div>
+          <div class="what">
+            <h3>PIA Automation</h3><p class="role">Master’s thesis, Amberg</p>
+            <p>Robot learning, vision-language-action models and sim-to-real transfer on the AgiBot G2. <a href="#thesis">Read the full pipeline above.</a></p>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when"><time>Apr 2026</time> to present</div>
+          <div class="what">
+            <h3>PIA Automation</h3><p class="role">AI Working Student, Amberg</p>
+            <ul>
+              <li>Set up the <b>AgiBot G2 in Isaac Sim</b> for reinforcement learning, with force control, modeled weights, LiDAR and cameras.</li>
+              <li>Trained <b>reinforcement learning</b> agents in simulation to plan pick-and-place motions while avoiding obstacles.</li>
+              <li>Modeled a custom gripper with <b>force control</b> to reproduce the behavior of a pneumatic gripper.</li>
+              <li>Implemented <b>SLAM</b> for the G2 and demonstrated autonomous navigation with obstacle avoidance in ROS 2 and Isaac Sim.</li>
+              <li>Used the simulation to investigate how learned motions could reduce pick-and-place cycle time compared with PLC control.</li>
+              <li>Analyzed motor and spindle temperatures and machine sound of a picker to look for early signs of failure.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when"><time>Mar 2025</time> to <time>Mar 2026</time></div>
+          <div class="what">
+            <h3>Justus Liebig University Giessen</h3><p class="role">Research Assistant, Gießen</p>
+            <ul>
+              <li>Analyzed thin-layer chromatography (HPTLC) images and trained a <b>vision autoencoder in PyTorch</b> to cluster similar samples.</li>
+              <li>Built automatic track detection with a <b>segmentation model</b>, plus a frontend and automated reporting for the analysis workflow.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when"><time>Aug 2024</time> to <time>Mar 2026</time></div>
+          <div class="what">
+            <h3>OTH Amberg-Weiden</h3><p class="role">Research Assistant, Team Automotive, Amberg</p>
+            <ul>
+              <li>Automated data transformation, route generation and simulation runs in <b>SUMO</b> with Python.</li>
+              <li>Simulated cars, buses and trucks from real-world traffic data, and checked vehicle behavior and flow patterns for consistency.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="block">
+      <div class="head">
+        <h2>Projects</h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="learning" aria-pressed="false">Reinforcement learning</button>
+          <button type="button" data-filter="manipulation" aria-pressed="false">Manipulation</button>
+          <button type="button" data-filter="mobile" aria-pressed="false">Mobile robots</button>
+          <button type="button" data-filter="data" aria-pressed="false">Vision and data</button>
+        </div>
+      </div>
+      <div class="features">
+        <article class="feature" data-tags="learning manipulation">
+          <button class="video" data-video="sgL1LTxBiLI" type="button" aria-label="Play video: SCARA pick-and-place"></button>
+          <h3>SCARA pick-and-place with a custom gripper</h3>
+          <p>Designed a gripper in Onshape, created its URDF and mounted it on a SCARA robot in Isaac Sim. A PPO policy trained in Isaac Lab picks and places objects while avoiding obstacles.</p>
+          <p class="stack">Isaac Lab, PPO, Onshape, URDF</p>
+          <p class="links"><a href="https://github.com/maneett18-singh/Scara_manipulation_ppo_isaaclab" target="_blank" rel="noopener">Code<span class="vh"> for SCARA pick-and-place</span></a></p>
+        </article>
+        <article class="feature" data-tags="mobile">
+          <button class="video" data-video="7DclyGsaweo" type="button" aria-label="Play video: TurtleBot 4 frontier exploration"></button>
+          <h3>TurtleBot 4 frontier exploration</h3>
+          <p>A ROS 2 system that explores unknown space using occupancy grids, map-to-odometry transforms and A* path planning. Debugged in RViz and compared against ground-truth frontiers.</p>
+          <p class="stack">ROS 2, rclpy, A*, RViz</p>
+          <p class="links"><a href="https://github.com/maneett18-singh/Autonomous-Exploration-of-Frontier-Regions" target="_blank" rel="noopener">Code<span class="vh"> for TurtleBot 4 exploration</span></a></p>
+        </article>
+        <article class="feature" data-tags="manipulation data">
+          <button class="video" data-video="oNKFdErx7Jw" type="button" aria-label="Play video: gesture control of a six-axis arm"></button>
+          <h3>Gesture control of a six-axis arm</h3>
+          <p>Hand gestures and object detections drive a simulated six-axis arm through a closed-loop inspection task. Presented at Siemens Impulse4You.</p>
+          <p class="stack">MediaPipe, YOLOv8</p>
+        </article>
+        <article class="feature" data-tags="manipulation data">
+          <button class="video" data-video="KtUXj_uJeRw" type="button" aria-label="Play video: Niryo robots playing tic-tac-toe"></button>
+          <h3>Two Niryo arms playing tic-tac-toe</h3>
+          <p>A team project on physical robots. I worked on OpenCV board tracking, calibrated pick-and-place moves, and a Minimax opponent with three difficulty levels.</p>
+          <p class="stack">Python, OpenCV, Minimax</p>
+          <p class="links"><a href="https://github.com/maneett18-singh/robotic-arm-tic-tac-toe" target="_blank" rel="noopener">Code<span class="vh"> for Niryo tic-tac-toe</span></a></p>
+        </article>
+      </div>
+      <ul class="more">
+        <li data-tags="learning"><a href="https://github.com/maneett18-singh/Autonomous-Navigation-PPO-Deep-Reinforcement-Learning" target="_blank" rel="noopener"><h3>PPO for autonomous racing</h3><p>Benchmarked a PyTorch agent on a simulated 34-gate course across 10 seeds. The shortest successful run took 386 steps.</p></a></li>
+        <li data-tags="learning"><a href="https://github.com/maneett18-singh/Autonomous-Navigation-PPO-Deep-Reinforcement-Learning/tree/main/custom_env" target="_blank" rel="noopener"><h3>Archery environment</h3><p>A Gymnasium environment with randomized wind and segment-based collision detection, trained with Stable-Baselines3 PPO.</p></a></li>
+        <li data-tags="data"><a href="https://github.com/maneett18-singh/multimodal-zeroshot-miner" target="_blank" rel="noopener"><h3>Quantum circuit figure miner</h3><p>Extracts image and text pairs from research papers with Docling, SigLIP and GLiNER. I audited 250 figures by hand to document where filtering failed.</p></a></li>
+        <li data-tags="data"><a href="https://github.com/maneett18-singh/Anomaly-Detection-ML" target="_blank" rel="noopener"><h3>Wind turbine predictive maintenance</h3><p>Compared OPTICS and DBSCAN on sensor data. Random forest forecasts, built with a teammate, reached 92% accuracy at 20 minutes and 85% at three hours.</p></a></li>
+        <li data-tags="data"><a href="https://github.com/maneett18-singh/3D-High-Dimension-Data-Visualization" target="_blank" rel="noopener"><h3>3D embedding comparison</h3><p>Interactive view of PyTorch tensors with UMAP, t-SNE and PCA, with runtime, memory and silhouette metrics served through FastAPI.</p></a></li>
+      </ul>
+    </section>
+
+    <section id="skills" class="block">
+      <div class="head"><h2>Skills</h2></div>
+      <dl class="skills">
+        <div><dt>Robot learning</dt><dd>Vision-language-action policies, π0.5 and NVIDIA GR00T fine-tuning, Action Chunking Transformer (ACT), diffusion policies, sim-to-real transfer</dd></div>
+        <div><dt>Simulation</dt><dd>NVIDIA Isaac Sim, Isaac Lab, LeRobot, domain randomization, URDF, Onshape</dd></div>
+        <div><dt>Robotics software and control</dt><dd>ROS 2, rclpy, AgiBot G2 GDK, cuMotion, RViz, SLAM, collision avoidance, force control, gripper integration, camera calibration</dd></div>
+        <div><dt>Reinforcement learning</dt><dd>PPO, Gymnasium, Stable-Baselines3, continuous control, reward shaping, multi-seed evaluation</dd></div>
+        <div><dt>Machine learning</dt><dd>PyTorch, computer vision, OpenCV, YOLOv8, image segmentation, vision autoencoders</dd></div>
+        <div><dt>Programming and tools</dt><dd>Python, C++ (basic), Linux, Git, Docker, pandas</dd></div>
+      </dl>
+    </section>
+
+    <section id="education" class="block">
+      <div class="head"><h2>Education</h2></div>
+      <div class="jobs">
+        <article class="job"><div class="when">Expected <time>Mar 2027</time></div><div class="what"><h3>OTH Amberg-Weiden</h3><p class="role">Master’s in Artificial Intelligence for Industrial Applications, Germany</p></div></article>
+        <article class="job"><div class="when"><time>Mar 2023</time></div><div class="what"><h3>Manav Rachna University</h3><p class="role">Bachelor’s in Computer Science and Engineering, Faridabad, India</p></div></article>
+        <article class="job"><div class="when">Languages</div><div class="what"><p>English C1, German B1 (B2 course in progress)</p></div></article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Working on robots that learn?<br>Write to me.</h2>
+      <a class="mail" href="mailto:maneett18@gmail.com">maneett18@gmail.com</a>
+      <div class="actions">
+        <a class="btn" href="./Maneet_Singh_CV.pdf" download>Download CV</a>
+        <a class="btn" href="https://www.linkedin.com/in/maneett/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/maneett18-singh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Maneet Singh</p>
+    <p>G2 model by <a href="https://github.com/AgibotTech/genie_sim_robot_model" target="_blank" rel="noopener">AgiBot</a> (<a href="./models/G2-LICENSE.txt">Apache 2.0</a>), simplified for the web. Found through <a href="https://globalrobotindex.com/en/robots/agibot-g2" target="_blank" rel="noopener">Global Robot Index</a>. This is a personal site, not affiliated with AgiBot.</p>
+  </footer>
+</body>
+</html>
